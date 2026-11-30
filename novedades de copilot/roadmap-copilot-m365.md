@@ -2,7 +2,7 @@
 
 Base de conocimiento con las novedades relevantes del [Microsoft 365 Roadmap](https://www.microsoft.com/es-es/microsoft-365/roadmap) relacionadas con Copilot, capacidades de IA e integración en Microsoft 365. Se actualiza periódicamente añadiendo las entradas nuevas o modificadas más recientes en la parte superior de cada sección.
 
-> Última revisión: 2026-11-23
+> Última revisión: 2026-11-30
 
 ---
 
@@ -10,6 +10,7 @@ Base de conocimiento con las novedades relevantes del [Microsoft 365 Roadmap](ht
 
 | Modelo | Estado | Fecha | Dónde está disponible |
 |---|---|---|---|
+| Claude Fable 5.2 (Anthropic) | En despliegue (gradual; "próximamente" según el roadmap) | 11 nov 2026 | Copilot Cowork, Copilot Studio |
 | Claude Opus 5.5 y GPT-6 Sol | Disponible con carácter general | 22 sep 2026 | Microsoft 365 Copilot |
 | GPT-6 Astra (OpenAI) | En despliegue | 4 sep 2026 | Copilot |
 | Claude Fable 5.1 (Anthropic) | En despliegue (opt-in, admin-controlled) | sept 2026 | Copilot Cowork, Copilot Studio |
@@ -24,7 +25,58 @@ En septiembre de 2026, el selector de modelo se integró directamente en el cuad
 
 **Claude Fable 5.1** está pensado para tareas complejas y de larga duración. Es un modelo opt-in controlado por el administrador, desactivado por defecto, con requisito de retención de datos: si la organización lo activa, Anthropic no retiene ni prompts ni resultados. Work IQ lo fundamenta en archivos, reuniones y chats del usuario (dentro de sus permisos existentes), de forma que razona sobre el trabajo real y no solo sobre el prompt.
 
+**Claude Fable 5.2** (anuncio del 11 nov 2026): el despliegue empieza por Copilot Cowork y Copilot Studio y es gradual por región y organización. Los administradores deciden quién puede usarlo desde el centro de administración de Microsoft 365. Igual que Fable 5.1, usa Work IQ para trabajar con archivos, reuniones, chats y datos de negocio dentro de los permisos de cada usuario. Según fuentes no oficiales, no tiene precio aparte, y en Cowork sustituye a Fable 5.1, que sigue disponible en Copilot Studio (pendiente de confirmar).
+
+Fuentes: [Windows Blog Japón — Claude Fable 5.2 en Microsoft Copilot (17 nov 2026)](https://blogs.windows.com/japan/2026/11/17/available-today-anthropic-claude-fable-5-2-in-microsoft-copilot-4571829/), [Microsoft 365 Roadmap — anuncios](https://www.microsoft.com/es-es/microsoft-365/roadmap)
+
 Fuentes: [Microsoft Community Hub — Claude Opus 5](https://techcommunity.microsoft.com/blog/microsoft365copilotblog/available-today-anthropic-claude-opus-5-in-microsoft-365-copilot/4540524), [Microsoft Community Hub — Claude Fable 5](https://techcommunity.microsoft.com/blog/microsoft365copilotblog/available-today-anthropic-claude-fable-5-in-microsoft-365-copilot/4526832), [Redmondmag](https://redmondmag.com/articles/2026/06/16/microsoft-makes-copilot-cowork-generally-available-worldwide.aspx)
+
+---
+
+## Modelos Claude dentro del EU Data Boundary (acción para administradores en la UE)
+
+Anuncio del roadmap del 5 nov 2026 (public preview). Afecta directamente a los tenants de la UE y la AELC (EFTA), incluida España.
+
+- El procesamiento de los modelos Claude en Copilot pasa a hacerse **dentro del EU Data Boundary** antes de que acabe 2026; algunas fuentes sitúan el inicio a principios de diciembre de 2026.
+- Hasta ahora, Claude estaba **desactivado por defecto** en la UE/AELC y en el Reino Unido, porque Anthropic procesaba fuera de la frontera de datos.
+- **9 dic 2026**: Microsoft activará Claude por defecto en los tenants elegibles. Los administradores que no quieran que se active deben **desactivarlo antes del 9 de diciembre**. Después de esa fecha se puede desactivar en cualquier momento.
+- Los tenants que ya tenían Claude activado no tienen que hacer nada: su procesamiento pasará al EU Data Boundary automáticamente.
+- Los modelos de Anthropic **con retención de datos** tienen un ajuste aparte y no entran en este cambio (previsiblemente incluye Claude Fable, que ya tiene su propio opt-in con requisito de retención).
+- Referencia en el Centro de mensajes: MC1546438 (según fuentes secundarias; conviene comprobarlo en el tenant).
+
+Fuentes: [Microsoft 365 Roadmap — anuncios (5 nov 2026)](https://www.microsoft.com/es-es/microsoft-365/roadmap), [ERP Today](https://erp.today/microsoft-plans-claude-processing-inside-eu-data-boundary/), [UC Today](https://www.uctoday.com/unified-communications/microsoft-365-copilot-to-enable-anthropic-models-by-default-what-compliance-leads-need-to-know/), [M365 Admin](https://m365admin.handsontek.net/?p=26015)
+
+---
+
+## Novedades de noviembre 2026 (después de Ignite)
+
+Resumen de los cambios de noviembre que aparecen en resúmenes de terceros y en la página del roadmap. Las fechas de despliegue son provisionales y pueden llegar más tarde a cada tenant.
+
+**Estado en la página del roadmap (30 nov 2026)**
+- La tabla de elementos sigue mostrando 0 resultados. Los anuncios nuevos desde la última revisión son: Claude Fable 5.2 (11 nov), Claude en el EU Data Boundary (5 nov) y, del 17 nov, Agent 365 Business Analytics, Autopilot y novedades de Copilot Cowork (los tres en Frontier público).
+- **Ya disponible:** Office en Copilot, Copilot Managed Runtime, capacidades legales, agente de teléfono de Teams, Copilot en SharePoint y registro de plugins.
+- **Próximamente:** Autopilot, Agent 365 Business Analytics, cuentas de agente en Copilot Studio, Managed Runtime y creación de apps en Copilot Cowork y Copilot Studio.
+
+**Chat y app Copilot**
+- **Skills en Copilot Chat**: disponibilidad general, con despliegue para todos en noviembre de 2026. El usuario elige una skill o deja que Copilot la escoja, y los desarrolladores pueden distribuirlas dentro de paquetes de plugins.
+- **Acciones de escritura en conectores**: disponibilidad general en Copilot Chat y Cowork. Según el conector, Copilot puede crear, actualizar o eliminar información en la aplicación conectada.
+- **Navegador integrado** en la app Copilot para Windows y Mac: abre páginas web junto a la conversación. Viene activado por defecto.
+- **Audio Overviews**: episodios por temas y un nuevo formato "Critique and Debate" (según un solo resumen).
+- Notebooks pasa a llamarse **Copilot Workspaces** (ver Ignite).
+
+**Excel, Word y PowerPoint**
+- **Excel**: la skill de limpieza de datos ya está disponible. El lienzo interactivo y las skills contables (conciliaciones, asientos) tienen despliegue previsto en noviembre.
+- **PowerPoint**: nuevo modelo con mejor criterio de diseño.
+- **Word**: mejor colocación de imágenes.
+
+**Administración, coste y gobernanza**
+- **Contenido autorizado para Copilot Search**: los administradores pueden marcar hasta 100 sitios de SharePoint como fuente autorizada (Copilot > Search > Authoritative content).
+- **Solicitudes de Copilot Credits**: nuevos endpoints de la API de Cost Management para aprobar o rechazar las peticiones de créditos de los usuarios.
+- **Purview**: retención de las memorias de Copilot para investigaciones y requisitos regulatorios.
+- **Facturación por uso** en las nuevas licencias de Microsoft 365 Copilot Business: límite por defecto de 4.000 Copilot Credits por usuario y mes, ajustable (según un solo resumen).
+- Las notas de versión también mencionan acceso a datos de Tableau, agentes personalizados en Outlook y plugins de Dynamics 365.
+
+Fuentes: [Microsoft 365 Roadmap](https://www.microsoft.com/es-es/microsoft-365/roadmap), [A Guide to Cloud — Novedades de noviembre 2026](https://www.aguidetocloud.com/blog/microsoft-365-copilot-november-2026-updates/), [T-Minus365 — Novedades de noviembre 2026](https://tminus365.com/whats-new-in-microsoft-365-november-2026-updates/), [ChangePilot — Copilot UBB, Code y Teams](https://changepilot.cloud/blog/november-2026-microsoft-365-updates-copilot-billing-code-more), [Geeky Gadgets](https://www.geeky-gadgets.com/microsoft-copilot-features-november-2026/)
 
 ---
 
@@ -212,6 +264,7 @@ Fuentes: [Windows Forum — Excel Canvas](https://windowsforum.com/windows-news.
 - Los administradores pueden gestionar agentes desde el **centro de administración de Microsoft 365**, con controles de seguridad de datos de IA/agentes en Purview y gestión de coste de agentes.
 - Los cambios de instalación de apps y agentes aplicados desde el centro de administración de M365/Teams se aplican de forma consistente en Teams, Outlook y Microsoft 365 Copilot.
 - Nuevo ajuste en el centro de administración para controlar el acceso a funciones de **generación de vídeo con IA** en Copilot y apps compatibles.
+- **Claude en el EU Data Boundary**: activación por defecto el 9 dic 2026 en tenants de la UE/AELC; los administradores pueden desactivarlo antes (ver sección dedicada).
 - **Claude Fable 5.1** requiere activación explícita del administrador (opt-in) y conlleva un requisito de retención de datos que garantiza que Anthropic no retiene prompts ni resultados cuando la organización lo activa.
 
 ---
@@ -243,11 +296,18 @@ Fuentes: [Windows Forum — Excel Canvas](https://windowsforum.com/windows-news.
 - [Windows Report — Novedades de Copilot en octubre 2026](https://windowsreport.com/microsoft-outlines-new-copilot-features-added-in-october-2026/)
 - [Microsoft Copilot Blog — Copilot at Microsoft Ignite 2026](https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/)
 - [Microsoft Dynamics 365 Blog — Dynamics 365 in Copilot (Ignite 2026)](https://www.microsoft.com/en-us/dynamics-365/blog/business-leader/2026/11/17/microsoft-ignite-2026-introducing-dynamics-365-in-copilot/)
+- [Windows Blog Japón — Claude Fable 5.2 en Microsoft Copilot](https://blogs.windows.com/japan/2026/11/17/available-today-anthropic-claude-fable-5-2-in-microsoft-copilot-4571829/)
+- [ERP Today — Claude en el EU Data Boundary](https://erp.today/microsoft-plans-claude-processing-inside-eu-data-boundary/)
+- [UC Today — Anthropic activado por defecto en M365 Copilot](https://www.uctoday.com/unified-communications/microsoft-365-copilot-to-enable-anthropic-models-by-default-what-compliance-leads-need-to-know/)
+- [A Guide to Cloud — Novedades de Copilot en noviembre 2026](https://www.aguidetocloud.com/blog/microsoft-365-copilot-november-2026-updates/)
+- [T-Minus365 — Novedades de Microsoft 365 en noviembre 2026](https://tminus365.com/whats-new-in-microsoft-365-november-2026-updates/)
+- [ChangePilot — Novedades de noviembre 2026](https://changepilot.cloud/blog/november-2026-microsoft-365-updates-copilot-billing-code-more)
 
 ---
 
 ## Historial de actualizaciones de este documento
 
+- **2026-11-30**: Añadido Claude Fable 5.2 (11 nov, despliegue en Cowork y Copilot Studio); nueva sección sobre Claude en el EU Data Boundary (activación por defecto el 9 dic 2026, opt-out previo); nueva sección de novedades de noviembre (Skills en Chat GA, acciones de escritura en conectores GA, navegador integrado, contenido autorizado en Copilot Search, aprobación de Copilot Credits, retención de memorias en Purview, límite de créditos en Copilot Business) y estado de las listas "Ya disponible"/"Próximamente" del roadmap.
 - **2026-11-23**: Nueva sección de Microsoft Ignite 2026: GA de Home, Office en Copilot y Copilot Managed Runtime; Code (GA en semanas); Autopilot y Workspaces en Frontier; Today en private preview; Auto para elegir modelo; plugins de Dynamics 365 y Salesforce; Agent 365 Business Analytics y Cost Management; cambios de licencias.
 - **2026-11-16**: Añadido Copilot para información financiera (public preview, 29 oct 2026) y nueva sección con el resumen de octubre 2026 (Copilot Workspaces, Home con Autopilot, skills en Chat, limpieza de datos en Excel, Sonnet 5.5 en PowerPoint, Markdown en Word, GCC) y el despliegue de Office en Copilot (MC1530611, mediados de noviembre).
 - **2026-11-09**: Añadidos Claude Opus 5.5, GPT-6 Sol y GPT-6 Astra, y la sección de novedades sept–oct 2026 (nuevo Copilot Home/Code/Autopilot, Office en Copilot, Copilot Studio apps, Contact Center Intelligence, Copilot legal, ERP agéntico en Dynamics 365).
