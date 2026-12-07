@@ -2,7 +2,7 @@
 
 Base de conocimiento con las novedades relevantes del [Microsoft 365 Roadmap](https://www.microsoft.com/es-es/microsoft-365/roadmap) relacionadas con Copilot, capacidades de IA e integración en Microsoft 365. Se actualiza periódicamente añadiendo las entradas nuevas o modificadas más recientes en la parte superior de cada sección.
 
-> Última revisión: 2026-11-30
+> Última revisión: 2026-12-07
 
 ---
 
@@ -44,7 +44,47 @@ Anuncio del roadmap del 5 nov 2026 (public preview). Afecta directamente a los t
 - Los modelos de Anthropic **con retención de datos** tienen un ajuste aparte y no entran en este cambio (previsiblemente incluye Claude Fable, que ya tiene su propio opt-in con requisito de retención).
 - Referencia en el Centro de mensajes: MC1546438 (según fuentes secundarias; conviene comprobarlo en el tenant).
 
+**Actualización 7 dic 2026 (quedan 2 días):**
+- Microsoft publicó el 10 nov dos avisos: **MC1546438** (tenants de la UE/AELC) y **MC1546435** (tenants del **Reino Unido**). Ambos activan Claude el **9 dic 2026** en los tenants que no hayan elegido aún un ajuste para Anthropic.
+- Diferencia clave: en la UE el procesamiento pasa al EU Data Boundary; en el **Reino Unido no**, porque queda fuera de esa frontera y el procesamiento de Claude se hace en EE. UU.
+- Se retira la opción **"Copilot in Microsoft 365 apps only"**: los tenants que la tenían pasan a "All users". Se mantienen las asignaciones de usuarios y grupos que ya existan.
+- **Qué hacer antes del 9 dic** si no se quiere Claude: en el centro de administración de Microsoft 365, elegir "No users" o limitar el acceso a usuarios o grupos concretos.
+- Hay un ajuste nuevo para controlar quién puede **solicitar acceso** a los modelos de Claude (según un único tracker de terceros; pendiente de confirmar).
+- Algunas fuentes dicen que la documentación de Microsoft aún describe a los clientes del Reino Unido como "desactivado por defecto". Conviene revisar el texto del aviso en el propio tenant.
+
+Fuentes de la actualización: [Notebookcheck](https://www.notebookcheck.net/Microsoft-365-Copilot-turns-on-Claude-in-EU-and-UK-on-December-9.1449506.0.html), [Channel Insider](https://www.channelinsider.com/ai/news-microsoft-claude-uk-copilot-default-december-9-emea/), [The Next Web](https://thenextweb.com/news/microsoft-claude-default-uk-copilot-9-december), [LazyAdmin](https://lazyadmin.nl/office-365/claude-in-microsoft-copilot-enabled-by-default-for-eu-tenants/), [Microsoft Learn — Anthropic models in Microsoft Online Services](https://learn.microsoft.com/en-us/microsoft-365/copilot/connect-to-ai-subprocessor)
+
 Fuentes: [Microsoft 365 Roadmap — anuncios (5 nov 2026)](https://www.microsoft.com/es-es/microsoft-365/roadmap), [ERP Today](https://erp.today/microsoft-plans-claude-processing-inside-eu-data-boundary/), [UC Today](https://www.uctoday.com/unified-communications/microsoft-365-copilot-to-enable-anthropic-models-by-default-what-compliance-leads-need-to-know/), [M365 Admin](https://m365admin.handsontek.net/?p=26015)
+
+---
+
+## Novedades de diciembre 2026
+
+**Estado en la página del roadmap (7 dic 2026):** sin anuncios nuevos desde la revisión anterior. El último sigue siendo el del 17 nov (Ignite) y la tabla de elementos sigue en 0 resultados. Las novedades de esta sección salen de las notas de versión de Microsoft 365 Copilot (entrada del 1 dic 2026) y de resúmenes mensuales. Varias se han verificado solo en fuentes secundarias.
+
+**Notas de versión del 1 dic 2026**
+- **Conectores federados con escritura**: desde Copilot Chat se puede crear, editar y eliminar contenido en servicios de terceros. Los administradores pueden revisar y desactivar los conectores con permisos de escritura o borrado en el centro de administración de Microsoft 365. Researcher sigue siendo de solo lectura con conectores federados. (Viene de MC1476316, sept 2026; GA en Chat y Cowork en noviembre.)
+- **Copilot en Teams, rediseñado**: nueva interfaz centrada en el chat, con mejor navegación y organización del trabajo. Llega a Windows, web, Mac, iOS y Android.
+- **Planner**: chat con el agente de Planner en los planes básicos, con preguntas en lenguaje natural y gestión de tareas dentro del plan.
+- **Excel**: comando **@clean-data** que detecta duplicados, espacios sobrantes, formatos incoherentes y valores guardados con el tipo de dato incorrecto. Cada corrección se revisa antes de aplicarse.
+- **PowerPoint**: se puede adjuntar una presentación existente para que Copilot aplique su tema y estilos a la nueva.
+
+**Copilot en SharePoint y OneDrive (resumen de diciembre)**
+- Guardar **dashboards en vivo como vistas** de listas y bibliotecas.
+- **Formularios interactivos** sobre una lista o biblioteca, creados por Copilot o reutilizando uno guardado.
+- Formularios de documentos basados en plantillas y **conversión a PDF** de un documento de Office desde la conversación.
+- Vista previa de las páginas HTML, informes y tarjetas generados por Copilot antes de publicarlos. Pueden usar un conjunto de librerías integradas que SharePoint aloja y mantiene.
+- Para clientes con licencia de Microsoft 365 Copilot en entornos comerciales worldwide.
+
+**Resumen "What's new in Microsoft Copilot" de noviembre (despliegues en curso)**
+- **Memoria** en la app Copilot y Workspaces: llegó a Frontier en noviembre y se despliega a todo el mundo en diciembre.
+- **PowerPoint**: mejoras de Brand Kit, nuevas fuentes de contenido, **diapositivas interactivas** y skills de ventas.
+- **Teams**: **interpretación consecutiva** en reuniones.
+- **SharePoint**: widget de entrada de IA, vistas personalizadas en vivo y contexto de SharePoint para agentes (public preview).
+- **Plugin HR Documents & Policies**: genera documentos de RR. HH. con las plantillas, políticas y estándares de la organización.
+- Ajuste de administración para gestionar las **solicitudes de acceso con facturación por uso**: previsto para mediados de noviembre, pero el aviso del Centro de mensajes todavía decía que el calendario y los controles llegarían más tarde.
+
+Fuentes: [Microsoft Learn — Release notes de Microsoft 365 Copilot](https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes), [Releasebot — Microsoft Copilot](https://releasebot.io/updates/microsoft/microsoft-copilot), [Microsoft SharePoint Blog — What's New in Copilot in SharePoint: December 2026](https://techcommunity.microsoft.com/blog/spblog/whats-new-in-copilot-in-sharepoint-december-2026/4535424), [The Win Central — Novedades de noviembre](https://thewincentral.com/whats-new-in-microsoft-copilot-november-2026-updates/), [Super Simple 365 — Diciembre 2026](https://supersimple365.com/whats-new-in-microsoft-365-and-copilot-december-2026/), [ramsac — Diciembre 2026](https://www.ramsac.com/blog/you-can-now-decembers-best-new-microsoft-365-features/)
 
 ---
 
@@ -264,7 +304,8 @@ Fuentes: [Windows Forum — Excel Canvas](https://windowsforum.com/windows-news.
 - Los administradores pueden gestionar agentes desde el **centro de administración de Microsoft 365**, con controles de seguridad de datos de IA/agentes en Purview y gestión de coste de agentes.
 - Los cambios de instalación de apps y agentes aplicados desde el centro de administración de M365/Teams se aplican de forma consistente en Teams, Outlook y Microsoft 365 Copilot.
 - Nuevo ajuste en el centro de administración para controlar el acceso a funciones de **generación de vídeo con IA** en Copilot y apps compatibles.
-- **Claude en el EU Data Boundary**: activación por defecto el 9 dic 2026 en tenants de la UE/AELC; los administradores pueden desactivarlo antes (ver sección dedicada).
+- **Claude en el EU Data Boundary**: activación por defecto el 9 dic 2026 en tenants de la UE/AELC (MC1546438) y del Reino Unido (MC1546435, procesado en EE. UU.); los administradores pueden desactivarlo antes (ver sección dedicada).
+- **Conectores federados con escritura** (dic 2026): los administradores pueden revisar y desactivar en el centro de administración los conectores que pueden escribir o borrar.
 - **Claude Fable 5.1** requiere activación explícita del administrador (opt-in) y conlleva un requisito de retención de datos que garantiza que Anthropic no retiene prompts ni resultados cuando la organización lo activa.
 
 ---
@@ -302,11 +343,17 @@ Fuentes: [Windows Forum — Excel Canvas](https://windowsforum.com/windows-news.
 - [A Guide to Cloud — Novedades de Copilot en noviembre 2026](https://www.aguidetocloud.com/blog/microsoft-365-copilot-november-2026-updates/)
 - [T-Minus365 — Novedades de Microsoft 365 en noviembre 2026](https://tminus365.com/whats-new-in-microsoft-365-november-2026-updates/)
 - [ChangePilot — Novedades de noviembre 2026](https://changepilot.cloud/blog/november-2026-microsoft-365-updates-copilot-billing-code-more)
+- [Microsoft SharePoint Blog — What's New in Copilot in SharePoint (diciembre 2026)](https://techcommunity.microsoft.com/blog/spblog/whats-new-in-copilot-in-sharepoint-december-2026/4535424)
+- [Releasebot — Notas de versión de Microsoft Copilot](https://releasebot.io/updates/microsoft/microsoft-copilot)
+- [The Win Central — Novedades de Copilot en noviembre 2026](https://thewincentral.com/whats-new-in-microsoft-copilot-november-2026-updates/)
+- [Notebookcheck — Claude activado en la UE y el Reino Unido el 9 dic](https://www.notebookcheck.net/Microsoft-365-Copilot-turns-on-Claude-in-EU-and-UK-on-December-9.1449506.0.html)
+- [Channel Insider — Claude por defecto en el Reino Unido](https://www.channelinsider.com/ai/news-microsoft-claude-uk-copilot-default-december-9-emea/)
 
 ---
 
 ## Historial de actualizaciones de este documento
 
+- **2026-12-07**: Sin anuncios nuevos en la página del roadmap. Nueva sección de diciembre (notas de versión del 1 dic: conectores federados con escritura, rediseño de Copilot en Teams, agente de Planner, @clean-data en Excel, estilos de una presentación adjunta en PowerPoint; Copilot en SharePoint de diciembre; despliegues del resumen de noviembre: memoria, interpretación consecutiva en Teams, diapositivas interactivas, plugin de RR. HH.). Ampliada la sección de Claude en el EU Data Boundary: aviso MC1546435 para el Reino Unido, retirada de la opción "Copilot in Microsoft 365 apps only" y pasos para desactivarlo antes del 9 dic.
 - **2026-11-30**: Añadido Claude Fable 5.2 (11 nov, despliegue en Cowork y Copilot Studio); nueva sección sobre Claude en el EU Data Boundary (activación por defecto el 9 dic 2026, opt-out previo); nueva sección de novedades de noviembre (Skills en Chat GA, acciones de escritura en conectores GA, navegador integrado, contenido autorizado en Copilot Search, aprobación de Copilot Credits, retención de memorias en Purview, límite de créditos en Copilot Business) y estado de las listas "Ya disponible"/"Próximamente" del roadmap.
 - **2026-11-23**: Nueva sección de Microsoft Ignite 2026: GA de Home, Office en Copilot y Copilot Managed Runtime; Code (GA en semanas); Autopilot y Workspaces en Frontier; Today en private preview; Auto para elegir modelo; plugins de Dynamics 365 y Salesforce; Agent 365 Business Analytics y Cost Management; cambios de licencias.
 - **2026-11-16**: Añadido Copilot para información financiera (public preview, 29 oct 2026) y nueva sección con el resumen de octubre 2026 (Copilot Workspaces, Home con Autopilot, skills en Chat, limpieza de datos en Excel, Sonnet 5.5 en PowerPoint, Markdown en Word, GCC) y el despliegue de Office en Copilot (MC1530611, mediados de noviembre).
