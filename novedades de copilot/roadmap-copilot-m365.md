@@ -2,7 +2,7 @@
 
 Base de conocimiento con las novedades relevantes del [Microsoft 365 Roadmap](https://www.microsoft.com/es-es/microsoft-365/roadmap) relacionadas con Copilot, capacidades de IA e integración en Microsoft 365. Se actualiza periódicamente añadiendo las entradas nuevas o modificadas más recientes en la parte superior de cada sección.
 
-> Última revisión: 2026-12-07
+> Última revisión: 2026-12-14
 
 ---
 
@@ -40,9 +40,22 @@ Anuncio del roadmap del 5 nov 2026 (public preview). Afecta directamente a los t
 - El procesamiento de los modelos Claude en Copilot pasa a hacerse **dentro del EU Data Boundary** antes de que acabe 2026; algunas fuentes sitúan el inicio a principios de diciembre de 2026.
 - Hasta ahora, Claude estaba **desactivado por defecto** en la UE/AELC y en el Reino Unido, porque Anthropic procesaba fuera de la frontera de datos.
 - **9 dic 2026**: Microsoft activará Claude por defecto en los tenants elegibles. Los administradores que no quieran que se active deben **desactivarlo antes del 9 de diciembre**. Después de esa fecha se puede desactivar en cualquier momento.
-- Los tenants que ya tenían Claude activado no tienen que hacer nada: su procesamiento pasará al EU Data Boundary automáticamente.
+- ~~Los tenants que ya tenían Claude activado no tienen que hacer nada: su procesamiento pasará al EU Data Boundary automáticamente.~~ **Corregido el 14 dic 2026:** Microsoft cambió este punto. Ver la actualización del 14 dic más abajo.
 - Los modelos de Anthropic **con retención de datos** tienen un ajuste aparte y no entran en este cambio (previsiblemente incluye Claude Fable, que ya tiene su propio opt-in con requisito de retención).
 - Referencia en el Centro de mensajes: MC1546438 (según fuentes secundarias; conviene comprobarlo en el tenant).
+
+**Actualización 14 dic 2026 (ya en vigor desde el 9 dic). Cambia lo que había que hacer:**
+- Microsoft actualizó **MC1546438** antes del 9 dic: unió en un solo despliegue, el **9 dic 2026**, el calendario de dos fases que tenía previsto para diciembre.
+- **Modelos dentro del EU Data Boundary**: de momento solo **Claude Opus 5.5** y **Claude Sonnet 5.5**. Los demás modelos de Claude se siguen procesando fuera de la UE.
+- **Nuevo ajuste de alojamiento** en el centro de administración (Copilot > Settings > AI providers operating as Microsoft subprocessors > Anthropic), con dos opciones: **"Models hosted within the EU"** y **"Models hosted within and outside the EU"**.
+  - Tenants **sin elección previa**: quedan en "Models hosted within the EU".
+  - Tenants que **ya habían activado Claude antes del 9 dic**: quedan en **"Models hosted within and outside the EU"**. **Su procesamiento no pasa automáticamente al EU Data Boundary.** Hay que cambiar el ajuste a mano si se quiere que todo se procese en la UE.
+- **Flex routing**: aunque se elija "Models hosted within the EU", en momentos de mucha demanda la inferencia puede salir de la UE si el flex routing está activado. Para que todo se procese en la UE hay que elegir "Models hosted within the EU" **y desactivar el flex routing**.
+- Según un blog, los agentes que usan modelos de Claude fuera de la frontera (por ejemplo Haiku 5.5 o Sonnet 5) dejarían de poder usarlos con la opción solo UE. No está confirmado por Microsoft.
+- **Qué revisar ahora (tenants en España/UE):** (1) qué opción de alojamiento tiene el tenant, sobre todo si Claude ya estaba activado antes del 9 dic; (2) el estado del flex routing; (3) qué usuarios o grupos tienen acceso.
+- Reino Unido (MC1546435): sin cambios respecto a la revisión anterior. El procesamiento sigue en EE. UU.
+
+Fuentes de la actualización (secundarias; los sitios de Microsoft Learn y del Centro de mensajes no se pudieron abrir en esta revisión): [Our Cloud Network — Microsoft actualiza las reglas de Claude en la UE](https://ourcloudnetwork.com/microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot/), [Copilot at Work — Anthropic está en el EU Data Boundary, tu tenant quizá no](https://copilotatwork.substack.com/p/anthropic-is-in-the-eu-data-boundary), [Neoteo — Qué cambió el 9 dic para la UE/AELC](https://www.neoteo.com/en/claude-in-microsoft-365-copilot-what-changed-for-eu-and-efta-enterprises-on-dec-9), [ABD — Claude en Microsoft Copilot: novedades para Europa](https://www.abd.es/en/2026/12/claude-microsoft-copilot-union-europea/), [Microsoft Learn — Claude models from Anthropic in Microsoft Online Services](https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-subprocessor), [MC1546438](https://mc.merill.net/message/MC1546438)
 
 **Actualización 7 dic 2026 (quedan 2 días):**
 - Microsoft publicó el 10 nov dos avisos: **MC1546438** (tenants de la UE/AELC) y **MC1546435** (tenants del **Reino Unido**). Ambos activan Claude el **9 dic 2026** en los tenants que no hayan elegido aún un ajuste para Anthropic.
@@ -59,6 +72,21 @@ Fuentes: [Microsoft 365 Roadmap — anuncios (5 nov 2026)](https://www.microsoft
 ---
 
 ## Novedades de diciembre 2026
+
+**Revisión del 14 dic 2026**
+
+**Estado en la página del roadmap:** sin anuncios nuevos. El último sigue siendo el del 17 nov (Ignite) y la tabla de elementos sigue en 0 resultados. En "Próximamente" siguen Autopilot, Agent 365 Business Analytics, cuentas de agente para Copilot Studio (ID 570430), Copilot Managed Runtime y creación de apps en Cowork y Copilot Studio.
+
+- **Copilot en canales de Teams** (MC1562277, public preview en diciembre de 2026, todo el mundo): se pueden hacer preguntas y resumir todos los mensajes y respuestas de un canal, con citas a las fuentes. Teams de escritorio y móvil. No requiere acción del administrador, pero hay que tener activada la opción "Show preview features" en la directiva de actualización de Teams. La GA se anunciará aparte.
+- **Retirada de los agentes independientes de Word, Excel y PowerPoint** (MC1536062): se sustituyen por la edición de documentos desde Copilot Chat (Office en Copilot). GA mundial desde mediados de noviembre, con fin previsto a **finales de diciembre de 2026**. Los archivos se abren junto a la conversación y se pueden editar a mano, con prompts o en coautoría. Hay que empezar un chat nuevo para editar; no requiere acción del administrador.
+- **Copilot Cowork con subagentes** (solo fuentes secundarias): Cowork reparte las tareas de varios pasos entre subagentes, muestra qué modelo se encarga de cada tarea y añade un **modo rápido que consume el doble de Copilot Credits**. Amplía lo que Microsoft anunció en Ignite (modo Auto con subagentes en paralelo en distintos modelos).
+- **Nueva Home de la app Copilot** que agrupa Chat, Cowork, Projects y Workspaces en un solo menú (según resúmenes de terceros).
+- **Informe de uso de agentes** en el centro de administración de Microsoft 365 (roadmap 497999, notas de versión del 4 nov): agentes en Microsoft 365 Copilot y Copilot Chat, con uso de usuarios con y sin licencia y detalle por usuario, agente y par usuario-agente.
+- **Facturación por uso en Copilot Business vía CSP, aplazada otra vez**: ya no empieza el 1 dic 2026. Pasa al trimestre fiscal FY27 Q3 (**enero–marzo de 2027**), sin fecha concreta. Afectará primero a Copilot Cowork, Work IQ APIs y GitHub Copilot Harness; el partner puede poner el límite de gasto a cero para desactivarla.
+
+Fuentes: [Microsoft 365 Roadmap](https://www.microsoft.com/es-es/microsoft-365/roadmap), [M365 Admin — Copilot en canales de Teams](https://m365admin.handsontek.net/microsoft-teams-copilot-channels-provides-channel-wide-context/), [MC1562277](https://mc.merill.net/message/MC1562277), [MC1536062](https://mc.merill.net/message/MC1536062), [M365 Copilot Connection — Cowork con subagentes](https://m365copilotconnection.substack.com/p/new-copilot-cowork-splits-work-across), [HubSite 365 — Novedades de diciembre](https://www.hubsite365.com/en-ww/crm-pages/microsoft-365-copilot-december-2026-updates-everything-new.htm), [Computing — Nuevo retraso de la facturación por uso](https://www.computing.co.uk/news-network/2026/microsoft-delays-copilot-usage-based-billing-again), [o365hq — Facturación por uso en Copilot Business en 2027](https://o365hq.com/blog/copilot-business-usage-based-billing-on-by-default-2027)
+
+**Revisión del 7 dic 2026**
 
 **Estado en la página del roadmap (7 dic 2026):** sin anuncios nuevos desde la revisión anterior. El último sigue siendo el del 17 nov (Ignite) y la tabla de elementos sigue en 0 resultados. Las novedades de esta sección salen de las notas de versión de Microsoft 365 Copilot (entrada del 1 dic 2026) y de resúmenes mensuales. Varias se han verificado solo en fuentes secundarias.
 
@@ -348,11 +376,17 @@ Fuentes: [Windows Forum — Excel Canvas](https://windowsforum.com/windows-news.
 - [The Win Central — Novedades de Copilot en noviembre 2026](https://thewincentral.com/whats-new-in-microsoft-copilot-november-2026-updates/)
 - [Notebookcheck — Claude activado en la UE y el Reino Unido el 9 dic](https://www.notebookcheck.net/Microsoft-365-Copilot-turns-on-Claude-in-EU-and-UK-on-December-9.1449506.0.html)
 - [Channel Insider — Claude por defecto en el Reino Unido](https://www.channelinsider.com/ai/news-microsoft-claude-uk-copilot-default-december-9-emea/)
+- [Our Cloud Network — Microsoft actualiza las reglas de Claude en la UE](https://ourcloudnetwork.com/microsoft-updates-eu-rollout-rules-for-anthropics-claude-in-copilot/)
+- [Copilot at Work — Anthropic está en el EU Data Boundary, tu tenant quizá no](https://copilotatwork.substack.com/p/anthropic-is-in-the-eu-data-boundary)
+- [Microsoft 365 Message Center — MC1562277 (Copilot en canales de Teams)](https://mc.merill.net/message/MC1562277)
+- [Microsoft 365 Message Center — MC1536062 (agentes de Word, Excel y PowerPoint)](https://mc.merill.net/message/MC1536062)
+- [Computing — Nuevo retraso de la facturación por uso de Copilot](https://www.computing.co.uk/news-network/2026/microsoft-delays-copilot-usage-based-billing-again)
 
 ---
 
 ## Historial de actualizaciones de este documento
 
+- **2026-12-14**: Sin anuncios nuevos en la página del roadmap. **Corregida** la sección de Claude en el EU Data Boundary: desde el 9 dic solo Opus 5.5 y Sonnet 5.5 se procesan en la UE; los tenants que ya tenían Claude activado quedan en "Models hosted within and outside the EU" (no pasan solos a la UE); el flex routing puede sacar la inferencia de la UE. Añadidos: Copilot en canales de Teams (public preview, MC1562277), retirada de los agentes de Word/Excel/PowerPoint a favor de la edición en Chat (MC1536062), subagentes y modo rápido en Cowork, informe de uso de agentes y nuevo aplazamiento de la facturación por uso de Copilot Business a enero–marzo de 2027.
 - **2026-12-07**: Sin anuncios nuevos en la página del roadmap. Nueva sección de diciembre (notas de versión del 1 dic: conectores federados con escritura, rediseño de Copilot en Teams, agente de Planner, @clean-data en Excel, estilos de una presentación adjunta en PowerPoint; Copilot en SharePoint de diciembre; despliegues del resumen de noviembre: memoria, interpretación consecutiva en Teams, diapositivas interactivas, plugin de RR. HH.). Ampliada la sección de Claude en el EU Data Boundary: aviso MC1546435 para el Reino Unido, retirada de la opción "Copilot in Microsoft 365 apps only" y pasos para desactivarlo antes del 9 dic.
 - **2026-11-30**: Añadido Claude Fable 5.2 (11 nov, despliegue en Cowork y Copilot Studio); nueva sección sobre Claude en el EU Data Boundary (activación por defecto el 9 dic 2026, opt-out previo); nueva sección de novedades de noviembre (Skills en Chat GA, acciones de escritura en conectores GA, navegador integrado, contenido autorizado en Copilot Search, aprobación de Copilot Credits, retención de memorias en Purview, límite de créditos en Copilot Business) y estado de las listas "Ya disponible"/"Próximamente" del roadmap.
 - **2026-11-23**: Nueva sección de Microsoft Ignite 2026: GA de Home, Office en Copilot y Copilot Managed Runtime; Code (GA en semanas); Autopilot y Workspaces en Frontier; Today en private preview; Auto para elegir modelo; plugins de Dynamics 365 y Salesforce; Agent 365 Business Analytics y Cost Management; cambios de licencias.
