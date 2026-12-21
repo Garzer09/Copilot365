@@ -2,7 +2,7 @@
 
 Base de conocimiento con las novedades relevantes del [Microsoft 365 Roadmap](https://www.microsoft.com/es-es/microsoft-365/roadmap) relacionadas con Copilot, capacidades de IA e integración en Microsoft 365. Se actualiza periódicamente añadiendo las entradas nuevas o modificadas más recientes en la parte superior de cada sección.
 
-> Última revisión: 2026-12-14
+> Última revisión: 2026-12-21
 
 ---
 
@@ -10,6 +10,7 @@ Base de conocimiento con las novedades relevantes del [Microsoft 365 Roadmap](ht
 
 | Modelo | Estado | Fecha | Dónde está disponible |
 |---|---|---|---|
+| Grok (SpaceXSI) | Ajuste de administración desde el 15 dic 2026; activado por defecto el 21 ene 2027 fuera de la UE/AELC. Requiere facturación por uso | dic 2026 | Copilot Chat, Cowork, Copilot Studio, Word, Excel, PowerPoint |
 | Claude Fable 5.2 (Anthropic) | En despliegue (gradual; "próximamente" según el roadmap) | 11 nov 2026 | Copilot Cowork, Copilot Studio |
 | Claude Opus 5.5 y GPT-6 Sol | Disponible con carácter general | 22 sep 2026 | Microsoft 365 Copilot |
 | GPT-6 Astra (OpenAI) | En despliegue | 4 sep 2026 | Copilot |
@@ -71,7 +72,39 @@ Fuentes: [Microsoft 365 Roadmap — anuncios (5 nov 2026)](https://www.microsoft
 
 ---
 
+## Modelos Grok (SpaceXSI) como subprocesador: activación por defecto el 21 ene 2027
+
+Aviso **MC1595002** del Centro de mensajes (publicado a mediados de dic 2026). No aparece en la página del roadmap. Sigue el mismo patrón que la activación de Claude: un ajuste nuevo que Microsoft activa solo si el administrador no elige nada.
+
+- **Qué es:** los modelos Grok pasan a estar disponibles en Copilot a través de **SpaceXSI** (el nombre que usa el centro de administración para el operador de Grok) como subprocesador de Microsoft. Se aplican los Product Terms y el DPA de Microsoft, con las excepciones que indique Microsoft Learn.
+- **Dónde:** Copilot Chat, Copilot Cowork, Copilot Studio y Copilot en Word, Excel y PowerPoint. Para usuarios con licencia de Microsoft 365 Copilot y usuarios de Copilot Studio. No aplica a US Gov Cloud.
+- **Calendario:** el ajuste aparece en el centro de administración desde el **15 dic 2026**, sin ninguna opción elegida. El **21 ene 2027** Microsoft lo pone en **"All users"** en los tenants elegibles que no lo hayan configurado.
+- **Tenants de la UE y la AELC (incluida España): siguen desactivados por defecto.** Los modelos de SpaceXSI quedan fuera del EU Data Boundary y de los compromisos de procesamiento en el país. Ninguna fuente aclara qué pasa con el Reino Unido.
+- **Cómo evitarlo (tenants fuera de la UE/AELC):** antes del 21 ene 2027, elegir **"No users"** en Copilot > Settings > View all > AI providers operating as Microsoft subprocessors > SpaceXSI.
+- **Activar el ajuste no basta:** el uso de Grok no está incluido en la licencia de Copilot. Se paga con Copilot Credits, así que el usuario necesita además facturación por uso con una directiva de gasto que lo cubra. Microsoft no ha publicado la tarifa en créditos.
+- Hay un segundo ajuste, aparte, para SpaceXAI como **procesador independiente** en Copilot Studio y Cowork, con los términos del proveedor y no los de Microsoft. También está desactivado por defecto.
+- **Qué revisar (tenants en España/UE):** comprobar que el ajuste de SpaceXSI sigue sin activar y decidir si se deja en "No users" de forma explícita. Pendiente de confirmar en el propio tenant: las fuentes consultadas son secundarias.
+
+Fuentes (secundarias; el Centro de mensajes y Microsoft Learn no se pudieron abrir en esta revisión): [MC1595002](https://mc.merill.net/message/MC1595002), [M365 Admin — Grok a través de SpaceXSI](https://m365admin.handsontek.net/microsoft-copilot-expanded-availability-grok-models-spacexsi-microsoft-subprocessor/), [UC Today — Grok activado por defecto el 21 ene](https://uctoday.com/microsoft-grok-copilot-setting-defaults-on-january-21), [Windows Forum — Cómo desactivarlo](https://windowsforum.com/news/microsoft-365-copilot-to-enable-grok-by-default-january-21-how-admins-can-opt-out.457270/), [adaptd — Ajuste de Grok activado por defecto](https://adaptd.ai/updates/copilot-grok-subprocessor-default-january/)
+
+---
+
 ## Novedades de diciembre 2026
+
+**Revisión del 21 dic 2026**
+
+**Estado en la página del roadmap:** sin cambios. El último anuncio sigue siendo el del 17 nov (Ignite), la tabla de elementos sigue en 0 resultados y las listas "Ya disponible" y "Próximamente" son las mismas. Copilot Code y Grok no aparecen todavía en la página.
+
+- **Copilot Code, disponibilidad general** (MC1587361, publicado hacia el 10 dic): sale de Frontier. Despliegue por fases desde **mediados de diciembre de 2026** en Standard Release y desde **mediados de enero de 2027** en Deferred Release. Requiere licencia de Microsoft 365 Copilot y estar cubierto por una directiva de gasto de Copilot Credits que incluya Code. Los ajustes propios de Code (ubicación de ejecución, aprobación automática en sesión local y Sandbox) pasan a los controles generales de Copilot. Microsoft recomienda revisar la ubicación de ejecución y las directivas de Sandbox antes del despliegue. Confirma el "GA en las próximas semanas" anunciado en Ignite.
+- **Seguir usando un modelo al llegar al límite de uso** (MC1557754, GA prevista a mediados de diciembre, worldwide): al alcanzar el límite de un modelo, el usuario puede seguir con **Auto** sin gastar créditos o, si tiene facturación por uso, seguir con el modelo elegido gastando **Copilot Credits**. Depende de que el servicio esté en una directiva de gasto con créditos disponibles (Copilot > Cost Management > Configuration).
+- **Brand Kits en Copilot Cowork** (MC1579701, 4 dic): Cowork aplica los colores, las fuentes y la voz de marca de un Brand Kit existente al crear documentos y presentaciones. Se elige nombrándolo en el prompt o desde el menú de contexto de trabajo. Los Brand Kits se siguen creando y editando en la app Copilot (Create > Brand kits), y de momento no se insertan logotipos ni imágenes. No hay control de administración nuevo. Despliegue a lo largo de diciembre; las fuentes no coinciden en las fechas exactas, y una indica que requiere licencia Copilot Premium.
+- **Copilot Workspaces sustituye a Notebooks** (MC1559638): GA worldwide prevista para diciembre de 2026 (Frontier desde noviembre). Añade feed de actividad, workspaces sugeridos, presencia del equipo, propiedad por grupo y la opción de añadir un Project como referencia. Sin acción del administrador; conviene actualizar las guías y formaciones que hablen de Notebooks.
+- **Notas de versión del 15 dic 2026:** conector de **Zendesk Tickets** (Copilot Connector) para clasificar y resolver incidencias, y nueva página de pestaña nueva de Copilot en **Edge**, con búsqueda, chat y exploración web en un solo cuadro. Según un tracker de terceros, también nuevos formatos de exportación en Researcher, grabación en móvil y skills y vistas reutilizables en SharePoint (sin detalle).
+- **Informes de uso:** cambios en los informes de Copilot Chat del centro de administración y del Copilot Dashboard de Viva Insights (MC1593018, 15 dic), e informes de uso de los conectores de Copilot (roadmap 519571). Solo se han visto en índices, sin el texto completo.
+- **Licencias (desde el 1 dic 2026):** Microsoft 365 Copilot y Copilot Business se pueden comprar **sin una suscripción base de Microsoft 365**, al mismo precio. Las licencias anteriores, que sí la exigen, llevan "(add-on)" en el nombre desde el 16 oct y se pueden renovar y ampliar. Algunas funciones, como Copilot dentro de Outlook y Teams, siguen necesitando una licencia de Microsoft 365. La promoción de Copilot Business termina el **31 dic 2026**.
+- **Grok por defecto el 21 ene 2027** fuera de la UE/AELC: ver la sección dedicada más arriba.
+
+Fuentes (secundarias): [Microsoft 365 Roadmap](https://www.microsoft.com/es-es/microsoft-365/roadmap), [MC1587361](https://mc.merill.net/message/MC1587361), [M365 Admin — Copilot Code](https://m365admin.handsontek.net/microsoft-copilot-code-now-rolling/), [MC1557754](https://mc.merill.net/message/MC1557754), [M365 Admin — Créditos al llegar al límite](https://m365admin.handsontek.net/microsoft-copilot-continue-using-models-reaching-usage-limits-copilot-credits/), [MC1579701](https://mc.merill.net/message/MC1579701), [Windows Report — Brand Kits en Cowork](https://windowsreport.com/copilot-cowork-can-now-follow-your-companys-branding-without-extra-formatting/), [MC1559638](https://mc.merill.net/message/MC1559638), [Microsoft Learn — Release notes de Microsoft 365 Copilot](https://learn.microsoft.com/en-us/microsoft-365/copilot/release-notes), [Releasebot — Microsoft Copilot](https://releasebot.io/updates/microsoft/microsoft-copilot), [Neowin — Copilot sin suscripción de Microsoft 365](https://neowin.net/news/businesses-can-now-buy-copilot-without-a-microsoft-365-subscription), [Topedia — Cambios de licencias de diciembre](https://blog.topedia.com/posts/licensing-updates-for-microsoft-cloud-products-december-2026)
 
 **Revisión del 14 dic 2026**
 
@@ -333,6 +366,8 @@ Fuentes: [Windows Forum — Excel Canvas](https://windowsforum.com/windows-news.
 - Los cambios de instalación de apps y agentes aplicados desde el centro de administración de M365/Teams se aplican de forma consistente en Teams, Outlook y Microsoft 365 Copilot.
 - Nuevo ajuste en el centro de administración para controlar el acceso a funciones de **generación de vídeo con IA** en Copilot y apps compatibles.
 - **Claude en el EU Data Boundary**: activación por defecto el 9 dic 2026 en tenants de la UE/AELC (MC1546438) y del Reino Unido (MC1546435, procesado en EE. UU.); los administradores pueden desactivarlo antes (ver sección dedicada).
+- **Grok (SpaceXSI) como subprocesador** (MC1595002): ajuste nuevo desde el 15 dic 2026; se activa por defecto el 21 ene 2027 salvo en tenants de la UE/AELC (ver sección dedicada).
+- **Copilot Code** (GA desde mediados de dic 2026, MC1587361): ajustes de ubicación de ejecución, aprobación automática y Sandbox dentro de los controles generales de Copilot.
 - **Conectores federados con escritura** (dic 2026): los administradores pueden revisar y desactivar en el centro de administración los conectores que pueden escribir o borrar.
 - **Claude Fable 5.1** requiere activación explícita del administrador (opt-in) y conlleva un requisito de retención de datos que garantiza que Anthropic no retiene prompts ni resultados cuando la organización lo activa.
 
@@ -381,11 +416,18 @@ Fuentes: [Windows Forum — Excel Canvas](https://windowsforum.com/windows-news.
 - [Microsoft 365 Message Center — MC1562277 (Copilot en canales de Teams)](https://mc.merill.net/message/MC1562277)
 - [Microsoft 365 Message Center — MC1536062 (agentes de Word, Excel y PowerPoint)](https://mc.merill.net/message/MC1536062)
 - [Computing — Nuevo retraso de la facturación por uso de Copilot](https://www.computing.co.uk/news-network/2026/microsoft-delays-copilot-usage-based-billing-again)
+- [Microsoft 365 Message Center — MC1595002 (Grok a través de SpaceXSI)](https://mc.merill.net/message/MC1595002)
+- [Microsoft 365 Message Center — MC1587361 (Copilot Code, disponibilidad general)](https://mc.merill.net/message/MC1587361)
+- [Microsoft 365 Message Center — MC1557754 (Copilot Credits al llegar al límite de uso)](https://mc.merill.net/message/MC1557754)
+- [Microsoft 365 Message Center — MC1579701 (Brand Kits en Copilot Cowork)](https://mc.merill.net/message/MC1579701)
+- [Microsoft 365 Message Center — MC1559638 (Copilot Workspaces)](https://mc.merill.net/message/MC1559638)
+- [UC Today — Grok activado por defecto el 21 ene 2027](https://uctoday.com/microsoft-grok-copilot-setting-defaults-on-january-21)
 
 ---
 
 ## Historial de actualizaciones de este documento
 
+- **2026-12-21**: Sin anuncios nuevos en la página del roadmap. Nueva sección sobre **Grok (SpaceXSI) como subprocesador** (MC1595002): ajuste desde el 15 dic, activado por defecto el 21 ene 2027 fuera de la UE/AELC, de pago con Copilot Credits. Añadidos: disponibilidad general de Copilot Code (MC1587361), Copilot Credits al llegar al límite de uso de un modelo (MC1557754), Brand Kits en Cowork (MC1579701), GA de Copilot Workspaces (MC1559638), notas de versión del 15 dic (Zendesk, Edge), informes de uso y Copilot sin suscripción base de Microsoft 365 desde el 1 dic.
 - **2026-12-14**: Sin anuncios nuevos en la página del roadmap. **Corregida** la sección de Claude en el EU Data Boundary: desde el 9 dic solo Opus 5.5 y Sonnet 5.5 se procesan en la UE; los tenants que ya tenían Claude activado quedan en "Models hosted within and outside the EU" (no pasan solos a la UE); el flex routing puede sacar la inferencia de la UE. Añadidos: Copilot en canales de Teams (public preview, MC1562277), retirada de los agentes de Word/Excel/PowerPoint a favor de la edición en Chat (MC1536062), subagentes y modo rápido en Cowork, informe de uso de agentes y nuevo aplazamiento de la facturación por uso de Copilot Business a enero–marzo de 2027.
 - **2026-12-07**: Sin anuncios nuevos en la página del roadmap. Nueva sección de diciembre (notas de versión del 1 dic: conectores federados con escritura, rediseño de Copilot en Teams, agente de Planner, @clean-data en Excel, estilos de una presentación adjunta en PowerPoint; Copilot en SharePoint de diciembre; despliegues del resumen de noviembre: memoria, interpretación consecutiva en Teams, diapositivas interactivas, plugin de RR. HH.). Ampliada la sección de Claude en el EU Data Boundary: aviso MC1546435 para el Reino Unido, retirada de la opción "Copilot in Microsoft 365 apps only" y pasos para desactivarlo antes del 9 dic.
 - **2026-11-30**: Añadido Claude Fable 5.2 (11 nov, despliegue en Cowork y Copilot Studio); nueva sección sobre Claude en el EU Data Boundary (activación por defecto el 9 dic 2026, opt-out previo); nueva sección de novedades de noviembre (Skills en Chat GA, acciones de escritura en conectores GA, navegador integrado, contenido autorizado en Copilot Search, aprobación de Copilot Credits, retención de memorias en Purview, límite de créditos en Copilot Business) y estado de las listas "Ya disponible"/"Próximamente" del roadmap.
