@@ -2,7 +2,7 @@
 
 Base de conocimiento con las novedades relevantes del [Microsoft 365 Roadmap](https://www.microsoft.com/es-es/microsoft-365/roadmap) relacionadas con Copilot, capacidades de IA e integración en Microsoft 365. Se actualiza periódicamente añadiendo las entradas nuevas o modificadas más recientes en la parte superior de cada sección.
 
-> Última revisión: 2026-12-21
+> Última revisión: 2026-12-28
 
 ---
 
@@ -10,6 +10,7 @@ Base de conocimiento con las novedades relevantes del [Microsoft 365 Roadmap](ht
 
 | Modelo | Estado | Fecha | Dónde está disponible |
 |---|---|---|---|
+| Mistral Large (Mistral AI) | Frontier; desactivado por defecto, requiere activación del administrador y facturación por uso. Procesador independiente | 14 dic 2026 | Copilot Cowork |
 | Grok (SpaceXSI) | Ajuste de administración desde el 15 dic 2026; activado por defecto el 21 ene 2027 fuera de la UE/AELC. Requiere facturación por uso | dic 2026 | Copilot Chat, Cowork, Copilot Studio, Word, Excel, PowerPoint |
 | Claude Fable 5.2 (Anthropic) | En despliegue (gradual; "próximamente" según el roadmap) | 11 nov 2026 | Copilot Cowork, Copilot Studio |
 | Claude Opus 5.5 y GPT-6 Sol | Disponible con carácter general | 22 sep 2026 | Microsoft 365 Copilot |
@@ -90,6 +91,60 @@ Fuentes (secundarias; el Centro de mensajes y Microsoft Learn no se pudieron abr
 ---
 
 ## Novedades de diciembre 2026
+
+**Revisión del 28 dic 2026**
+
+**Estado en la página del roadmap:**
+- Aparece como último anuncio el del **7 dic: Microsoft 365 Service Agent, en public preview de Frontier**. No figuraba en las revisiones anteriores de este documento. El agente ayuda a responder solicitudes de servicio, colaborar con expertos y agilizar tareas desde Outlook, Teams, las apps de Microsoft 365 y los sistemas de negocio conectados.
+- **Copilot Managed Runtime** figura ahora en "Ya disponible" (el 14 dic constaba en "Próximamente").
+- **Cambio de método:** la tabla de elementos sigue sin cargar en la página, pero esta revisión ha podido leer los datos que la alimentan (la [API pública del roadmap](https://www.microsoft.com/releasecommunications/api/v1/m365), 2.419 elementos). Los ID y estados de esta revisión salen de ahí. Las fechas del roadmap son estimaciones.
+
+**Cambios del 21 al 28 dic**
+
+| ID | Elemento | Estado | Fecha prevista |
+|---|---|---|---|
+| 583886 | **SharePoint: flujos de trabajo con IA** creados en lenguaje natural, con desencadenador o programación. Los pasos de IA consumen Copilot Credits | En desarrollo (nuevo) | GA ene 2027 |
+| 583099 | **Copilot Cowork para GCC High** | En desarrollo (nuevo) | GA ene 2027 |
+| 583635 | **DLP de Purview para Cowork en GCC High** (en el resto del mundo ya consta como lanzado, ID 570845) | En desarrollo (nuevo) | GA ene 2027 |
+| 578859 | Teams: Copilot en la app Queues para móvil | Lanzado | dic 2026 |
+| 578871 | Teams: resumen inteligente de llamadas de colas en móvil | Lanzado | dic 2026 |
+| 566523 | Teams: modo de seguimiento de Facilitator, sin tener que mencionarlo cada vez | En desarrollo (modificado) | abr 2027 |
+| 573362 | Business Central: nueva experiencia de chat de Copilot | En desarrollo (modificado) | GA ene 2027 |
+| 573280 | Outlook: redactar y editar correos conversando con Copilot, en nubes de administración pública de EE. UU. | En desarrollo (modificado) | El roadmap dice "enero de 2026"; probablemente es una errata por 2027 |
+| 577899 | Dynamics 365 Sales: Customer Context (Account y Contact 360) | **Cancelado** | Se retirará del roadmap |
+
+**Otros elementos de diciembre que no estaban recogidos** (modificados entre el 4 y el 18 dic)
+
+*Gobernanza y seguridad*
+- **DLP para archivos en Cowork** (580459): bloquea los archivos con información confidencial subidos, enlazados o adjuntos en un prompt antes de que lleguen al modelo, y los excluye de la búsqueda web. Preview en ene 2027, GA en mar 2027.
+- **DLP para el contenido que usa Cowork como base** (582559): excluye archivos y correos ya clasificados con tipos de información confidencial, aunque no lleven etiqueta. Preview en ene 2027, GA en feb 2027.
+- **Datos de navegación de Edge en Microsoft 365 Copilot** (583238): respuestas personalizadas con las páginas visitadas. **Desactivado por defecto**; exige que el administrador habilite una directiva de Edge y que después el usuario lo active. GA en feb 2027.
+- **Controles de Copilot e IA en reuniones de Teams** (577399): modelo de directivas más simple para TI y más control para el organizador. Preview en ene 2027, GA en feb 2027.
+- **Consentimiento explícito para participantes por teléfono** (582700): cubre también Copilot, además de grabación y transcripción. GA en ene 2027.
+- **Métricas de valor de agentes en Agent 365** (583100): valor de IA y tasa de tareas completadas junto al coste. Preview en feb 2027, GA en abr 2027. **Agent 365 Business Analytics** (577548) tiene GA prevista en ene 2027.
+
+*Modelos y Copilot Chat*
+- **Elegir modelo y nivel de razonamiento en SharePoint y OneDrive** (582729): Auto sigue incluido en la licencia; elegir un modelo concreto gasta Copilot Credits. GA en ene 2027.
+- **Modelos con facturación por uso en el selector de Chat** (571400): lanzado en dic 2026.
+- **Memoria de Copilot con datos de trabajo** (551195): GA en feb 2027.
+- **Respuestas visuales con IU generativa** (581864): GA prevista en dic 2026, todavía "en desarrollo".
+- **Copilot Code** (571887): el roadmap lo da "en implementación", en línea con MC1587361.
+- **Copilotforce, plugin de Salesforce** (583107): en public preview según su descripción; GA en ene 2027.
+
+*Work IQ, SharePoint, Teams y Edge*
+- **Work IQ**: memoria del usuario accesible para agentes autorizados (578869), perfiles de empresa (579901) y transcripciones de Teams en tiempo real (570651). GA en ene 2027.
+- **Skills personales** (567668) y **plugins de la tienda de empresa** (567669) en Copilot en SharePoint: lanzados en dic 2026.
+- **Copilot en los flujos de trabajo de Teams** (582104): GA en ene 2027.
+- **Skills Recorder en Edge** (582978): se enseña a Cowork un proceso repetible haciendo una demostración en el navegador. Preview en dic 2026, GA en mar 2027.
+- **Conversaciones de Copilot separadas por pestaña en Edge** (583361): GA en ene 2027.
+
+**Avisos del Centro de mensajes con acción para administradores** (según resultados de búsqueda; no se pudieron abrir los avisos)
+- **Cowork, Code y Autopilot visibles para todos los usuarios con licencia** (MC1546354): desde **finales de enero de 2027** (finales de febrero en Deferred Release) aparecen aunque la organización no los haya activado. Sin directiva de gasto, el usuario ve una pantalla informativa con "Request access" o "Learn more". No genera cargos por sí solo. **Qué hacer:** decidir antes quién puede solicitar acceso en Copilot > Settings > "Access requests to usage-based billing experiences".
+- **Correos de bienvenida de Copilot** (MC1575964, 2 dic): desde **enero de 2027** se elimina la opción de no enviarlos al asignar licencias desde el centro de administración. Cada usuario recibe hasta dos. Conviene avisar a los usuarios antes de asignar licencias.
+- **Mistral Large en Copilot Cowork** (Frontier, desde el 14 dic): desactivado por defecto; requiere activación del administrador y facturación por uso, y nunca entra en Auto. Mistral actúa como **procesador independiente**, así que, según una fuente secundaria, no se aplican los Product Terms ni el DPA de Microsoft. Conviene revisarlo con cumplimiento antes de activarlo.
+- **Grok** (MC1595002): sin cambios. La activación por defecto fuera de la UE/AELC sigue prevista para el **21 ene 2027**.
+
+Fuentes: [Microsoft 365 Roadmap](https://www.microsoft.com/es-es/microsoft-365/roadmap) y su [API pública](https://www.microsoft.com/releasecommunications/api/v1/m365). Vistas solo en resultados de búsqueda: [MC1546354](https://mc.merill.net/message/MC1546354), [ChangePilot — Diciembre 2026](https://changepilot.cloud/blog/december-2026-microsoft-365-updates-claude-copilot-teams), [MC1575964](https://mc.merill.net/message/MC1575964), [Microsoft Learn — Mistral AI Large en Copilot Cowork](https://learn.microsoft.com/en-us/copilot/implement/mistral-ai-large), [M365 Admin — Mistral Large en Cowork](https://m365admin.handsontek.net/microsoft-copilot-mistral-large-rolling-copilot-cowork-frontier/), [Empowering Cloud — Mistral y Grok](https://empowering.cloud/copilot-and-teams-in-2027-mistral-and-grok-join-the-model-picker/), [MC1595002](https://mc.merill.net/message/MC1595002)
 
 **Revisión del 21 dic 2026**
 
@@ -367,6 +422,8 @@ Fuentes: [Windows Forum — Excel Canvas](https://windowsforum.com/windows-news.
 - Nuevo ajuste en el centro de administración para controlar el acceso a funciones de **generación de vídeo con IA** en Copilot y apps compatibles.
 - **Claude en el EU Data Boundary**: activación por defecto el 9 dic 2026 en tenants de la UE/AELC (MC1546438) y del Reino Unido (MC1546435, procesado en EE. UU.); los administradores pueden desactivarlo antes (ver sección dedicada).
 - **Grok (SpaceXSI) como subprocesador** (MC1595002): ajuste nuevo desde el 15 dic 2026; se activa por defecto el 21 ene 2027 salvo en tenants de la UE/AELC (ver sección dedicada).
+- **Cowork, Code y Autopilot visibles por defecto** desde finales de ene 2027 (MC1546354): configurar antes quién puede solicitar acceso (ver revisión del 28 dic).
+- **DLP de Purview para Cowork**: lanzado en oct 2026 (570845); se amplía a archivos en prompts (580459) y a contenido ya clasificado (582559) entre ene y mar de 2027.
 - **Copilot Code** (GA desde mediados de dic 2026, MC1587361): ajustes de ubicación de ejecución, aprobación automática y Sandbox dentro de los controles generales de Copilot.
 - **Conectores federados con escritura** (dic 2026): los administradores pueden revisar y desactivar en el centro de administración los conectores que pueden escribir o borrar.
 - **Claude Fable 5.1** requiere activación explícita del administrador (opt-in) y conlleva un requisito de retención de datos que garantiza que Anthropic no retiene prompts ni resultados cuando la organización lo activa.
@@ -422,11 +479,16 @@ Fuentes: [Windows Forum — Excel Canvas](https://windowsforum.com/windows-news.
 - [Microsoft 365 Message Center — MC1579701 (Brand Kits en Copilot Cowork)](https://mc.merill.net/message/MC1579701)
 - [Microsoft 365 Message Center — MC1559638 (Copilot Workspaces)](https://mc.merill.net/message/MC1559638)
 - [UC Today — Grok activado por defecto el 21 ene 2027](https://uctoday.com/microsoft-grok-copilot-setting-defaults-on-january-21)
+- [Microsoft 365 Roadmap — API pública de elementos](https://www.microsoft.com/releasecommunications/api/v1/m365)
+- [Microsoft 365 Message Center — MC1546354 (visibilidad de Cowork, Code y Autopilot)](https://mc.merill.net/message/MC1546354)
+- [Microsoft 365 Message Center — MC1575964 (correos de bienvenida de Copilot)](https://mc.merill.net/message/MC1575964)
+- [Microsoft Learn — Mistral AI Large en Copilot Cowork](https://learn.microsoft.com/en-us/copilot/implement/mistral-ai-large)
 
 ---
 
 ## Historial de actualizaciones de este documento
 
+- **2026-12-28**: Primera revisión con los datos de la API del roadmap. Añadidos: Service Agent en Frontier (7 dic), flujos de trabajo con IA en SharePoint, Cowork y su DLP para GCC High, elementos de diciembre sin recoger (DLP para Cowork, datos de Edge en Copilot, Work IQ, selector de modelo en SharePoint/OneDrive), Mistral Large en Cowork y dos avisos para enero de 2027: visibilidad de Cowork/Code/Autopilot (MC1546354) y correos de bienvenida (MC1575964). Cancelado: Customer Context en Dynamics 365 Sales.
 - **2026-12-21**: Sin anuncios nuevos en la página del roadmap. Nueva sección sobre **Grok (SpaceXSI) como subprocesador** (MC1595002): ajuste desde el 15 dic, activado por defecto el 21 ene 2027 fuera de la UE/AELC, de pago con Copilot Credits. Añadidos: disponibilidad general de Copilot Code (MC1587361), Copilot Credits al llegar al límite de uso de un modelo (MC1557754), Brand Kits en Cowork (MC1579701), GA de Copilot Workspaces (MC1559638), notas de versión del 15 dic (Zendesk, Edge), informes de uso y Copilot sin suscripción base de Microsoft 365 desde el 1 dic.
 - **2026-12-14**: Sin anuncios nuevos en la página del roadmap. **Corregida** la sección de Claude en el EU Data Boundary: desde el 9 dic solo Opus 5.5 y Sonnet 5.5 se procesan en la UE; los tenants que ya tenían Claude activado quedan en "Models hosted within and outside the EU" (no pasan solos a la UE); el flex routing puede sacar la inferencia de la UE. Añadidos: Copilot en canales de Teams (public preview, MC1562277), retirada de los agentes de Word/Excel/PowerPoint a favor de la edición en Chat (MC1536062), subagentes y modo rápido en Cowork, informe de uso de agentes y nuevo aplazamiento de la facturación por uso de Copilot Business a enero–marzo de 2027.
 - **2026-12-07**: Sin anuncios nuevos en la página del roadmap. Nueva sección de diciembre (notas de versión del 1 dic: conectores federados con escritura, rediseño de Copilot en Teams, agente de Planner, @clean-data en Excel, estilos de una presentación adjunta en PowerPoint; Copilot en SharePoint de diciembre; despliegues del resumen de noviembre: memoria, interpretación consecutiva en Teams, diapositivas interactivas, plugin de RR. HH.). Ampliada la sección de Claude en el EU Data Boundary: aviso MC1546435 para el Reino Unido, retirada de la opción "Copilot in Microsoft 365 apps only" y pasos para desactivarlo antes del 9 dic.
